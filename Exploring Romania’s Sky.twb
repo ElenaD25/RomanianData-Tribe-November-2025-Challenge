@@ -1,0 +1,1151 @@
+<?xml version='1.0' encoding='utf-8' ?>
+
+<!-- build 20243.24.1010.1014                               -->
+<workbook original-version='18.1' source-build='2024.3.0 (20243.24.1010.1014)' source-platform='win' version='18.1' xmlns:user='http://www.tableausoftware.com/xml/user'>
+  <document-format-change-manifest>
+    <AccessibleZoneTabOrder />
+    <AnimationOnByDefault />
+    <AutoCreateAndUpdateDSDPhoneLayouts />
+    <IntuitiveSorting />
+    <IntuitiveSorting_SP2 />
+    <MarkAnimation />
+    <ObjectModelEncapsulateLegacy />
+    <ObjectModelExtractV2 />
+    <ObjectModelTableType />
+    <SchemaViewerObjectModel />
+    <SetMembershipControl />
+    <SheetIdentifierTracking />
+    <_.fcp.VConnDownstreamExtractsWithWarnings.true...VConnDownstreamExtractsWithWarnings />
+    <WindowsPersistSimpleIdentifiers />
+  </document-format-change-manifest>
+  <preferences>
+    <preference name='ui.encoding.shelf.height' value='24' />
+    <preference name='ui.shelf.height' value='26' />
+  </preferences>
+  <datasources>
+    <datasource caption='Sheet1 (Passenger traffic at Romanian airports in the first semester of 2025)' inline='true' name='federated.1c69tdk0l2q2u91gjinfl17szfyb' version='18.1'>
+      <connection class='federated'>
+        <named-connections>
+          <named-connection caption='Passenger traffic at Romanian airports in the first semester of 2025' name='excel-direct.0i7lvbk1hzk34q1030ahd1miqsm8'>
+            <connection class='excel-direct' cleaning='no' compat='no' dataRefreshTime='' filename='C:/Users/Administrator/Downloads/Passenger traffic at Romanian airports in the first semester of 2025.xlsx' interpretationMode='0' password='' server='' validate='no' />
+          </named-connection>
+        </named-connections>
+        <relation connection='excel-direct.0i7lvbk1hzk34q1030ahd1miqsm8' name='Sheet1' table='[Sheet1$]' type='table'>
+          <columns gridOrigin='A1:C35:no:A1:C35:0' header='yes' outcome='6'>
+            <column datatype='string' name='Airport' ordinal='0' />
+            <column datatype='string' name='Flight Type' ordinal='1' />
+            <column datatype='integer' name='Passengers' ordinal='2' />
+          </columns>
+        </relation>
+        <metadata-records>
+          <metadata-record class='capability'>
+            <remote-name />
+            <remote-type>0</remote-type>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias />
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='integer' name='context'>0</attribute>
+              <attribute datatype='string' name='gridOrigin'>&quot;A1:C35:no:A1:C35:0&quot;</attribute>
+              <attribute datatype='boolean' name='header'>true</attribute>
+              <attribute datatype='integer' name='outcome'>6</attribute>
+            </attributes>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Airport</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Airport]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Airport</remote-alias>
+            <ordinal>0</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_5C9381289A4F4C908BD2DBEADBE157D1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Flight Type</remote-name>
+            <remote-type>130</remote-type>
+            <local-name>[Flight Type]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Flight Type</remote-alias>
+            <ordinal>1</ordinal>
+            <local-type>string</local-type>
+            <aggregation>Count</aggregation>
+            <contains-null>true</contains-null>
+            <collation flag='1' name='LEN_RUS_S2' />
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;WSTR&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_5C9381289A4F4C908BD2DBEADBE157D1]</object-id>
+          </metadata-record>
+          <metadata-record class='column'>
+            <remote-name>Passengers</remote-name>
+            <remote-type>20</remote-type>
+            <local-name>[Passengers]</local-name>
+            <parent-name>[Sheet1]</parent-name>
+            <remote-alias>Passengers</remote-alias>
+            <ordinal>2</ordinal>
+            <local-type>integer</local-type>
+            <aggregation>Sum</aggregation>
+            <contains-null>true</contains-null>
+            <attributes>
+              <attribute datatype='string' name='DebugRemoteType'>&quot;I8&quot;</attribute>
+            </attributes>
+            <object-id>[Sheet1_5C9381289A4F4C908BD2DBEADBE157D1]</object-id>
+          </metadata-record>
+        </metadata-records>
+      </connection>
+      <aliases enabled='yes' />
+      <column caption='Domestic Flights' datatype='integer' name='[Calculation_2619969087385911296]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='if [Flight Type] = &apos;Domestic&apos; then [Passengers] END' />
+      </column>
+      <column caption='International Flights' datatype='integer' name='[Domestic Flights (copy)_2619969087386030081]' role='measure' type='quantitative'>
+        <calculation class='tableau' formula='if [Flight Type] = &apos;International&apos; then [Passengers] END' />
+      </column>
+      <column caption='Sheet1' datatype='table' name='[__tableau_internal_object_id__].[Sheet1_5C9381289A4F4C908BD2DBEADBE157D1]' role='measure' type='quantitative' />
+      <extract _.fcp.VConnDownstreamExtractsWithWarnings.true...user-specific='false' count='-1' enabled='true' object-id='' units='records'>
+        <connection access_mode='readonly' author-locale='en_US' class='hyper' dbname='C:/Users/ADMINI~1/AppData/Local/Temp/TableauTemp/#TableauTemp_1m7te721ymzy501cq8sau0uzpv2y.hyper' default-settings='hyper' schema='Extract' sslmode='' tablename='Extract' update-time='11/08/2025 05:47:35 PM' username='tableau_internal_user'>
+          <relation name='Extract' table='[Extract].[Extract]' type='table' />
+          <metadata-records>
+            <metadata-record class='column'>
+              <remote-name>Airport</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Airport]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Airport</remote-alias>
+              <ordinal>0</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>17</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[Sheet1_5C9381289A4F4C908BD2DBEADBE157D1]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Flight Type</remote-name>
+              <remote-type>129</remote-type>
+              <local-name>[Flight Type]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Flight Type</remote-alias>
+              <ordinal>1</ordinal>
+              <family>Sheet1</family>
+              <local-type>string</local-type>
+              <aggregation>Count</aggregation>
+              <approx-count>2</approx-count>
+              <contains-null>true</contains-null>
+              <collation flag='1' name='LEN_RUS_S2' />
+              <object-id>[Sheet1_5C9381289A4F4C908BD2DBEADBE157D1]</object-id>
+            </metadata-record>
+            <metadata-record class='column'>
+              <remote-name>Passengers</remote-name>
+              <remote-type>20</remote-type>
+              <local-name>[Passengers]</local-name>
+              <parent-name>[Extract]</parent-name>
+              <remote-alias>Passengers</remote-alias>
+              <ordinal>2</ordinal>
+              <family>Sheet1</family>
+              <local-type>integer</local-type>
+              <aggregation>Sum</aggregation>
+              <approx-count>34</approx-count>
+              <contains-null>true</contains-null>
+              <object-id>[Sheet1_5C9381289A4F4C908BD2DBEADBE157D1]</object-id>
+            </metadata-record>
+          </metadata-records>
+        </connection>
+      </extract>
+      <layout dim-ordering='alphabetic' measure-ordering='alphabetic' show-structure='true' />
+      <semantic-values>
+        <semantic-value key='[Country].[Name]' value='&quot;Romania&quot;' />
+      </semantic-values>
+      <object-graph>
+        <objects>
+          <object caption='Sheet1' id='Sheet1_5C9381289A4F4C908BD2DBEADBE157D1'>
+            <properties context=''>
+              <relation connection='excel-direct.0i7lvbk1hzk34q1030ahd1miqsm8' name='Sheet1' table='[Sheet1$]' type='table'>
+                <columns gridOrigin='A1:C35:no:A1:C35:0' header='yes' outcome='6'>
+                  <column datatype='string' name='Airport' ordinal='0' />
+                  <column datatype='string' name='Flight Type' ordinal='1' />
+                  <column datatype='integer' name='Passengers' ordinal='2' />
+                </columns>
+              </relation>
+            </properties>
+            <properties context='extract'>
+              <relation name='Extract' table='[Extract].[Extract]' type='table' />
+            </properties>
+          </object>
+        </objects>
+      </object-graph>
+    </datasource>
+  </datasources>
+  <worksheets>
+    <worksheet name='chart-dark'>
+      <table>
+        <view>
+          <datasources>
+            <datasource caption='Sheet1 (Passenger traffic at Romanian airports in the first semester of 2025)' name='federated.1c69tdk0l2q2u91gjinfl17szfyb' />
+          </datasources>
+          <datasource-dependencies datasource='federated.1c69tdk0l2q2u91gjinfl17szfyb'>
+            <column datatype='string' name='[Airport]' role='dimension' type='nominal' />
+            <column caption='Domestic Flights' datatype='integer' name='[Calculation_2619969087385911296]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='if [Flight Type] = &apos;Domestic&apos; then [Passengers] END' />
+            </column>
+            <column caption='International Flights' datatype='integer' name='[Domestic Flights (copy)_2619969087386030081]' role='measure' type='quantitative'>
+              <calculation class='tableau' formula='if [Flight Type] = &apos;International&apos; then [Passengers] END' />
+            </column>
+            <column datatype='string' name='[Flight Type]' role='dimension' type='nominal' />
+            <column datatype='integer' name='[Passengers]' role='measure' type='quantitative' />
+            <column-instance column='[Airport]' derivation='None' name='[none:Airport:nk]' pivot='key' type='nominal' />
+            <column-instance column='[Calculation_2619969087385911296]' derivation='Sum' name='[sum:Calculation_2619969087385911296:qk]' pivot='key' type='quantitative' />
+            <column-instance column='[Domestic Flights (copy)_2619969087386030081]' derivation='Sum' name='[sum:Domestic Flights (copy)_2619969087386030081:qk]' pivot='key' type='quantitative' />
+          </datasource-dependencies>
+          <shelf-sorts>
+            <shelf-sort-v2 dimension-to-sort='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[none:Airport:nk]' direction='DESC' is-on-innermost-dimension='true' measure-to-sort-by='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk]' shelf='rows' />
+          </shelf-sorts>
+          <aggregation value='true' />
+        </view>
+        <style>
+          <style-rule element='axis'>
+            <encoding attr='space' class='0' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]' field-type='quantitative' major-origin='1' major-show='false' major-spacing='10.0' reverse='true' scale='log' scope='cols' type='space' />
+            <encoding attr='space' class='0' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk]' field-type='quantitative' major-origin='1' major-show='false' major-spacing='10.0' scale='log' scope='cols' type='space' />
+            <format attr='tick-color' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk]' value='#e6e6e6' />
+            <format attr='border-color' value='#b0b0b0' />
+            <format attr='border-width' value='1' />
+            <format attr='hnlabel' value='horizontal' />
+            <format attr='hnaxis' value='false' />
+          </style-rule>
+          <style-rule element='cell'>
+            <format attr='text-align' value='auto' />
+            <format attr='text-align' data-class='total' value='auto' />
+            <format attr='color' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk]' value='#e6e6e6' />
+            <format attr='color' data-class='total' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk]' value='#e6e6e6' />
+            <format attr='vertical-align' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]' value='center' />
+            <format attr='text-align' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]' value='center' />
+            <format attr='text-align' data-class='total' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]' value='center' />
+          </style-rule>
+          <style-rule element='header'>
+            <format attr='border-width' data-class='total' scope='cols' value='0' />
+            <format attr='border-style' data-class='total' scope='cols' value='none' />
+          </style-rule>
+          <style-rule element='label'>
+            <format attr='font-family' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[none:Airport:nk]' value='Tableau Medium' />
+            <format attr='color' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[none:Airport:nk]' value='#e6e6e6' />
+          </style-rule>
+          <style-rule element='mark'>
+            <encoding attr='color' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]' type='custom-interpolated'>
+              <color-palette custom='true' name='' type='ordered-diverging'>
+                <color>#ffb405</color>
+                <color>#f8bb2d</color>
+                <color>#f2c253</color>
+                <color>#ecc978</color>
+                <color>#e5cf9a</color>
+                <color>#dfd4ba</color>
+                <color>#d9d9d9</color>
+                <color>#dcd1b8</color>
+                <color>#dfc996</color>
+                <color>#e2c073</color>
+                <color>#e5b84f</color>
+                <color>#e8af2a</color>
+                <color>#eba605</color>
+              </color-palette>
+            </encoding>
+            <encoding attr='color' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk]' type='custom-interpolated'>
+              <color-palette custom='true' name='' type='ordered-diverging'>
+                <color>#1783a4</color>
+                <color>#318fac</color>
+                <color>#4d9db5</color>
+                <color>#6cabbe</color>
+                <color>#8eb9c7</color>
+                <color>#b2c9d0</color>
+                <color>#d9d9d9</color>
+                <color>#adc3ca</color>
+                <color>#86aebc</color>
+                <color>#629bae</color>
+                <color>#43889f</color>
+                <color>#287791</color>
+                <color>#126783</color>
+              </color-palette>
+            </encoding>
+          </style-rule>
+          <style-rule element='pane'>
+            <format attr='border-width' data-class='total' scope='rows' value='0' />
+            <format attr='border-style' data-class='total' scope='rows' value='none' />
+            <format attr='border-width' data-class='total' scope='cols' value='0' />
+            <format attr='border-style' data-class='total' scope='cols' value='none' />
+            <format attr='border-color' data-class='total' value='#555555' />
+          </style-rule>
+          <style-rule element='table'>
+            <format attr='background-color' value='#333333' />
+            <format attr='omit-on-special' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]' value='true' />
+            <format attr='break-on-special' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]' value='true' />
+            <format attr='show-null-value-warning' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]' value='true' />
+          </style-rule>
+          <style-rule element='gridline'>
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+          </style-rule>
+          <style-rule element='table-div'>
+            <format attr='line-pattern-only' scope='rows' value='solid' />
+            <format attr='stroke-color' scope='rows' value='#555555' />
+            <format attr='stroke-color' scope='cols' value='#555555' />
+            <format attr='stroke-size' scope='cols' value='0' />
+            <format attr='line-visibility' scope='cols' value='off' />
+            <format attr='stroke-size' scope='rows' value='0' />
+            <format attr='line-visibility' scope='rows' value='off' />
+          </style-rule>
+          <style-rule element='header-div'>
+            <format attr='stroke-size' scope='rows' value='2' />
+          </style-rule>
+          <style-rule element='axis-title'>
+            <format attr='color' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk]' value='#e6e6e6' />
+            <format attr='font-size' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk]' value='9' />
+            <format attr='color' field='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]' value='#e6e6e6' />
+          </style-rule>
+        </style>
+        <panes>
+          <pane selection-relaxation-option='selection-relaxation-allow'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <style>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='false' />
+                <format attr='mark-color' value='#4e79a7' />
+              </style-rule>
+              <style-rule element='pane'>
+                <format attr='aspect' value='1' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='1' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]' />
+              <text column='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontname='Tableau Medium'>&lt;</run>
+                <run fontname='Tableau Medium'>[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]</run>
+                <run fontname='Tableau Medium'>&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='left' />
+                <format attr='vertical-align' value='center' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-labels-mode' value='all' />
+                <format attr='mark-color' value='#4e79a7' />
+              </style-rule>
+            </style>
+          </pane>
+          <pane id='2' selection-relaxation-option='selection-relaxation-allow' x-axis-name='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk]'>
+            <view>
+              <breakdown value='auto' />
+            </view>
+            <mark class='Bar' />
+            <encodings>
+              <color column='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk]' />
+              <text column='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk]' />
+            </encodings>
+            <customized-label>
+              <formatted-text>
+                <run fontname='Tableau Medium'>&lt;</run>
+                <run fontname='Tableau Medium'>[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk]</run>
+                <run fontname='Tableau Medium'>&gt;</run>
+              </formatted-text>
+            </customized-label>
+            <style>
+              <style-rule element='cell'>
+                <format attr='text-align' value='right' />
+              </style-rule>
+              <style-rule element='mark'>
+                <format attr='mark-labels-show' value='true' />
+                <format attr='mark-labels-cull' value='true' />
+                <format attr='mark-color' value='#4e79a7' />
+              </style-rule>
+            </style>
+          </pane>
+        </panes>
+        <rows>[federated.1c69tdk0l2q2u91gjinfl17szfyb].[none:Airport:nk]</rows>
+        <cols>([federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk] + [federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk])</cols>
+      </table>
+      <simple-id uuid='{2464096E-07F0-42FC-B2FD-911069BF2412}' />
+    </worksheet>
+  </worksheets>
+  <dashboards>
+    <dashboard enable-sort-zone-taborder='true' name='Romanian Sky-dark theme'>
+      <style />
+      <size maxheight='968' maxwidth='1366' minheight='968' minwidth='1366' preset-index='0' sizing-mode='fixed' />
+      <zones>
+        <zone h='100000' id='4' type-v2='layout-basic' w='100000' x='0' y='0'>
+          <zone h='98348' id='28' param='horz' type-v2='layout-flow' w='94144' x='2928' y='826'>
+            <zone h='98348' id='26' type-v2='layout-basic' w='94144' x='2928' y='826'>
+              <zone h='84711' id='3' param='horz' type-v2='layout-flow' w='94144' x='2928' y='14463'>
+                <zone fixed-size='379' h='84711' id='12' is-fixed='true' param='vert' type-v2='layout-flow' w='27745' x='2928' y='14463'>
+                  <zone fixed-size='250' h='25826' id='16' is-fixed='true' param='vert' type-v2='layout-flow' w='27745' x='2928' y='14463'>
+                    <zone h='3306' id='29' param='vert' type-v2='layout-flow' w='27745' x='2928' y='14463' />
+                    <zone fixed-size='210' forceUpdate='true' h='22520' id='15' is-fixed='true' type-v2='text' w='27745' x='2928' y='17769'>
+                      <formatted-text>
+                        <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='11'>🛫 Romania’s Air Traffic Overview</run>
+                        <run>Æ&#10;&#10;</run>
+                        <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Bucharest Otopeni Airport</run>
+                        <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> dominates Romania’s air transport, with </run>
+                        <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>over 7.3 million international</run>
+                        <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> and </run>
+                        <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>477,000 domestic flights</run>
+                        <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>. It serves as the country’s main hub, connecting Romania to major global destinations.</run>
+                      </formatted-text>
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                      </zone-style>
+                    </zone>
+                  </zone>
+                  <zone fixed-size='216' forceUpdate='true' h='23140' id='20' is-fixed='true' type-v2='text' w='27745' x='2928' y='40289'>
+                    <formatted-text>
+                      <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='11'>🎭 Regional and Seasonal Activity</run>
+                      <run>Æ&#10;&#10;</run>
+                      <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Airports such as </run>
+                      <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Timișoara</run>
+                      <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>, </run>
+                      <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Oradea</run>
+                      <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>, and </run>
+                      <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Suceava</run>
+                      <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> show solid regional performance, reflecting economic growth outside the capital. Meanwhile, </run>
+                      <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Constanța</run>
+                      <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> and </run>
+                      <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Tulcea</run>
+                      <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> maintain steady but </run>
+                      <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>seasonal traffic</run>
+                      <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>, driven mainly by summer tourism on the Black Sea coast.</run>
+                    </formatted-text>
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                    </zone-style>
+                  </zone>
+                  <zone fixed-size='423' h='35745' id='13' is-fixed='true' param='horz' type-v2='layout-flow' w='27745' x='2928' y='63429'>
+                    <zone h='35745' id='14' param='vert' type-v2='layout-flow' w='27745' x='2928' y='63429'>
+                      <zone fixed-size='206' forceUpdate='true' h='22107' id='21' is-fixed='true' type-v2='text' w='27745' x='2928' y='63429'>
+                        <formatted-text>
+                          <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='12'>🌍</run>
+                          <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='11'> Strong Regional Hubs</run>
+                          <run>Æ&#10;&#10;</run>
+                          <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Cluj</run>
+                          <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> and </run>
+                          <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Iași</run>
+                          <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> stand out as the leading regional airports. Cluj ranks second with </run>
+                          <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>1.4 million international</run>
+                          <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> and </run>
+                          <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>177,000 domestic flights</run>
+                          <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>, while Iași follows closely, reinforcing the growing importance of regional air connectivity.</run>
+                        </formatted-text>
+                        <zone-style>
+                          <format attr='border-color' value='#000000' />
+                          <format attr='border-style' value='none' />
+                          <format attr='border-width' value='0' />
+                          <format attr='margin' value='4' />
+                        </zone-style>
+                      </zone>
+                    </zone>
+                  </zone>
+                </zone>
+                <zone h='84711' id='8' param='vert' type-v2='layout-flow' w='66399' x='30673' y='14463'>
+                  <zone h='74987' id='25' name='chart-dark' show-title='false' w='66399' x='30673' y='14463'>
+                    <layout-cache cell-count-h='17' minwidth='320' non-cell-size-h='91' type-h='cell' type-w='scalable' />
+                    <zone-style>
+                      <format attr='border-color' value='#000000' />
+                      <format attr='border-style' value='none' />
+                      <format attr='border-width' value='0' />
+                      <format attr='margin' value='4' />
+                    </zone-style>
+                  </zone>
+                  <zone fixed-size='94' h='9711' id='19' is-fixed='true' param='horz' type-v2='layout-flow' w='66399' x='30673' y='89450'>
+                    <zone forceUpdate='true' h='9711' id='22' type-v2='text' w='66399' x='30673' y='89450'>
+                      <formatted-text>
+                        <run fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium'>More than </run>
+                        <run bold='true' fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium'>85% of international flights</run>
+                        <run fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium'> are handled by </run>
+                        <run bold='true' fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium'>Otopeni, Cluj, and Iași</run>
+                        <run fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium'>, highlighting a strong centralization. This creates an opportunity for Romania to further invest in developing smaller regional airports to achieve a more balanced air traffic network.</run>
+                      </formatted-text>
+                      <zone-style>
+                        <format attr='border-color' value='#000000' />
+                        <format attr='border-style' value='none' />
+                        <format attr='border-width' value='0' />
+                        <format attr='margin' value='4' />
+                      </zone-style>
+                    </zone>
+                  </zone>
+                </zone>
+              </zone>
+              <zone forceUpdate='true' h='13637' id='11' type-v2='text' w='94144' x='2928' y='826'>
+                <formatted-text>
+                  <run fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='16'>Exploring Romania’s Sky</run>
+                  <run fontalignment='1'>Æ&#10;</run>
+                  <run fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='12'>Air Passenger Trends in the First Semester of 2025</run>
+                </formatted-text>
+                <zone-style>
+                  <format attr='border-color' value='#000000' />
+                  <format attr='border-style' value='none' />
+                  <format attr='border-width' value='0' />
+                  <format attr='margin' value='4' />
+                </zone-style>
+              </zone>
+            </zone>
+          </zone>
+          <zone h='98348' id='30' param='horz' type-v2='layout-flow' w='2342' x='586' y='826' />
+          <zone h='98348' id='31' param='horz' type-v2='layout-flow' w='2342' x='97072' y='826' />
+          <zone-style>
+            <format attr='border-color' value='#000000' />
+            <format attr='border-style' value='none' />
+            <format attr='border-width' value='0' />
+            <format attr='margin' value='8' />
+            <format attr='background-color' value='#333333' />
+          </zone-style>
+        </zone>
+      </zones>
+      <devicelayouts>
+        <devicelayout auto-generated='true' name='Phone'>
+          <size maxheight='700' minheight='700' sizing-mode='vscroll' />
+          <zones>
+            <zone h='100000' id='33' type-v2='layout-basic' w='100000' x='0' y='0'>
+              <zone h='98348' id='32' param='vert' type-v2='layout-flow' w='98828' x='586' y='826'>
+                <zone forceUpdate='true' h='13637' id='11' type-v2='text' w='94144' x='2928' y='826'>
+                  <formatted-text>
+                    <run fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='16'>Exploring Romania’s Sky</run>
+                    <run fontalignment='1'>Æ&#10;</run>
+                    <run fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='12'>Air Passenger Trends in the First Semester of 2025</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='280' h='74987' id='25' is-fixed='true' name='chart-dark' show-title='false' w='66399' x='30673' y='14463'>
+                  <layout-cache cell-count-h='17' minwidth='320' non-cell-size-h='91' type-h='cell' type-w='scalable' />
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='210' forceUpdate='true' h='22520' id='15' type-v2='text' w='27745' x='2928' y='17769'>
+                  <formatted-text>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='11'>🛫 Romania’s Air Traffic Overview</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Bucharest Otopeni Airport</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> dominates Romania’s air transport, with </run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>over 7.3 million international</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> and </run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>477,000 domestic flights</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>. It serves as the country’s main hub, connecting Romania to major global destinations.</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='216' forceUpdate='true' h='23140' id='20' type-v2='text' w='27745' x='2928' y='40289'>
+                  <formatted-text>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='11'>🎭 Regional and Seasonal Activity</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Airports such as </run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Timișoara</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>, </run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Oradea</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>, and </run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Suceava</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> show solid regional performance, reflecting economic growth outside the capital. Meanwhile, </run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Constanța</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> and </run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Tulcea</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> maintain steady but </run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>seasonal traffic</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>, driven mainly by summer tourism on the Black Sea coast.</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone fixed-size='206' forceUpdate='true' h='22107' id='21' type-v2='text' w='27745' x='2928' y='63429'>
+                  <formatted-text>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='12'>🌍</run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='11'> Strong Regional Hubs</run>
+                    <run>Æ&#10;&#10;</run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Cluj</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> and </run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>Iași</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> stand out as the leading regional airports. Cluj ranks second with </run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>1.4 million international</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'> and </run>
+                    <run bold='true' fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>177,000 domestic flights</run>
+                    <run fontcolor='#e6e6e6' fontname='Tableau Medium' fontsize='8'>, while Iași follows closely, reinforcing the growing importance of regional air connectivity.</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+                <zone forceUpdate='true' h='9711' id='22' type-v2='text' w='66399' x='30673' y='89450'>
+                  <formatted-text>
+                    <run fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium'>More than </run>
+                    <run bold='true' fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium'>85% of international flights</run>
+                    <run fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium'> are handled by </run>
+                    <run bold='true' fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium'>Otopeni, Cluj, and Iași</run>
+                    <run fontalignment='1' fontcolor='#e6e6e6' fontname='Tableau Medium'>, highlighting a strong centralization. This creates an opportunity for Romania to further invest in developing smaller regional airports to achieve a more balanced air traffic network.</run>
+                  </formatted-text>
+                  <zone-style>
+                    <format attr='border-color' value='#000000' />
+                    <format attr='border-style' value='none' />
+                    <format attr='border-width' value='0' />
+                    <format attr='margin' value='4' />
+                    <format attr='padding' value='0' />
+                  </zone-style>
+                </zone>
+              </zone>
+              <zone-style>
+                <format attr='border-color' value='#000000' />
+                <format attr='border-style' value='none' />
+                <format attr='border-width' value='0' />
+                <format attr='margin' value='8' />
+                <format attr='background-color' value='#333333' />
+              </zone-style>
+            </zone>
+          </zones>
+        </devicelayout>
+      </devicelayouts>
+      <simple-id uuid='{240531F4-A950-4DC0-95BD-FA5D80C21ED9}' />
+    </dashboard>
+  </dashboards>
+  <windows saved-dpi-scale-factor='1.5' source-height='44'>
+    <window class='dashboard' maximized='true' name='Romanian Sky-dark theme'>
+      <viewpoints>
+        <viewpoint name='chart-dark'>
+          <zoom type='entire-view' />
+        </viewpoint>
+      </viewpoints>
+      <active id='-1' />
+      <simple-id uuid='{978E4D61-4611-4682-AB89-A6F70BF915DA}' />
+    </window>
+    <window class='worksheet' hidden='true' name='chart-dark'>
+      <cards>
+        <edge name='left'>
+          <strip size='160'>
+            <card type='pages' />
+            <card type='filters' />
+            <card type='marks' />
+          </strip>
+        </edge>
+        <edge name='top'>
+          <strip size='2147483647'>
+            <card type='columns' />
+          </strip>
+          <strip size='2147483647'>
+            <card type='rows' />
+          </strip>
+        </edge>
+        <edge name='right'>
+          <strip size='160'>
+            <card pane-specification-id='2' param='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Domestic Flights (copy)_2619969087386030081:qk]' type='color' />
+            <card pane-specification-id='1' param='[federated.1c69tdk0l2q2u91gjinfl17szfyb].[sum:Calculation_2619969087385911296:qk]' type='color' />
+          </strip>
+        </edge>
+      </cards>
+      <viewpoint>
+        <zoom type='entire-view' />
+      </viewpoint>
+      <simple-id uuid='{612D4F61-E30D-4317-A779-8D9DC21BFF5E}' />
+    </window>
+  </windows>
+  <thumbnails>
+    <thumbnail height='192' name='Romanian Sky-dark theme' width='192'>
+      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
+      AAAAAElFTkSuQmCC
+    </thumbnail>
+  </thumbnails>
+</workbook>
